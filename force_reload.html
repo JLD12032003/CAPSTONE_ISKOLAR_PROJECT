@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Force Reload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: #0055FF;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #0044CC;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔄 Force Clear Cache & Reload</h1>
+    <p>Click the button below to clear all cache and reload the applications page</p>
+    
+    <button onclick="clearAndReload()">Clear Cache & Reload Applications</button>
+    
+    <hr>
+    
+    <h3>Or try these steps:</h3>
+    <ol style="text-align: left;">
+        <li>Close ALL browser tabs</li>
+        <li>Press Ctrl + Shift + Delete</li>
+        <li>Select "Cached images and files"</li>
+        <li>Click "Clear data"</li>
+        <li>Close and reopen the browser</li>
+        <li>Visit the applications page again</li>
+    </ol>
+    
+    <hr>
+    
+    <p><strong>Or use a different browser (Chrome, Firefox, Edge)</strong></p>
+</div>
+
+<script>
+function clearAndReload() {
+    // Clear all possible caches
+    if ('caches' in window) {
+        caches.keys().then(function(names) {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        });
+    }
+    
+    // Clear session storage
+    sessionStorage.clear();
+    
+    // Clear local storage
+    localStorage.clear();
+    
+    // Add timestamp to force reload
+    const timestamp = new Date().getTime();
+    window.location.href = 'app/views/provider/applications.php?nocache=' + timestamp;
+}
+</script>
+</body>
+</html>
